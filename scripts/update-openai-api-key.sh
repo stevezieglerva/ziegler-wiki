@@ -23,10 +23,13 @@ fi
 
 secret_value=''
 confirmation=''
-payload=''
+payload_file=''
 
 cleanup() {
-    unset secret_value confirmation payload
+    if [[ -n "$payload_file" && -f "$payload_file" ]]; then
+        rm -f -- "$payload_file"
+    fi
+    unset secret_value confirmation payload_file
 }
 
 trap cleanup EXIT
@@ -49,20 +52,22 @@ if [[ "$secret_value" != "$confirmation" ]]; then
     exit 1
 fi
 
-payload="$(jq -cn \
+payload_file="$(mktemp -t ziegler-secrets-input.XXXXXX)"
+chmod 600 "$payload_file"
+
+jq -cn \
     --arg secret_id "$SECRET_ID" \
     --arg secret_string "$secret_value" \
-    '{SecretId: $secret_id, SecretString: $secret_string}')"
+    '{SecretId: $secret_id, SecretString: $secret_string}' > "$payload_file"
 
 version_id="$(
-    printf '%s' "$payload" |
-        aws secretsmanager put-secret-value \
-            --profile "$AWS_PROFILE_NAME" \
-            --region "$AWS_REGION_NAME" \
-            --cli-input-json file:///dev/stdin \
-            --no-cli-pager \
-            --query VersionId \
-            --output text
+    aws secretsmanager put-secret-value \
+        --profile "$AWS_PROFILE_NAME" \
+        --region "$AWS_REGION_NAME" \
+        --cli-input-json "file://$payload_file" \
+        --no-cli-pager \
+        --query VersionId \
+        --output text
 )"
 
 printf 'Updated %s (version %s).\n' "$SECRET_ID" "$version_id"
