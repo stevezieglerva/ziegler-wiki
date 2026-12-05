@@ -5,8 +5,9 @@ import tempfile
 import unittest
 from decimal import Decimal
 from pathlib import Path
+from urllib.error import HTTPError
 
-from scripts.financial_api import DecisionAnswer, build_decision_payload
+from scripts.financial_api import DecisionAnswer, _rate_limit_delay, build_decision_payload
 from scripts.financial_categories import load_category_config
 from scripts.financial_classification import classify_expenses
 from scripts.financial_dedupe import deduplicate
@@ -74,6 +75,20 @@ class FinancialTransactionsTest(unittest.TestCase):
         self.assertIn("Store", encoded)
         self.assertNotIn("SECRET DESCRIPTION", encoded)
         self.assertNotIn("USAA checking", encoded)
+
+    def test_rate_limit_delay_prefers_millisecond_header(self) -> None:
+        error = HTTPError(
+            "https://api.openai.com/v1/decisions",
+            429,
+            "",
+            {"Retry-After": "7569", "Retry-After-Ms": "3374"},
+            None,
+        )
+        self.assertEqual(_rate_limit_delay(error), 3.374)
+
+    def test_rate_limit_delay_preserves_long_wait_header(self) -> None:
+        error = HTTPError("https://api.openai.com/v1/decisions", 429, "", {"Retry-After": "7569"}, None)
+        self.assertEqual(_rate_limit_delay(error), 7569.0)
 
     def test_cache_hit_avoids_repeat_classification(self) -> None:
         row = Transaction("txn-1", "USAA Visa", "2026-01-01", "2026-01-01", "Store", "", "", Decimal("-9.99"), "9.99", "Posted", "a.csv", "2", transaction_kind="expense")
