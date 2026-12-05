@@ -37,3 +37,7 @@ The current raw-file inventory is organized under `data/00-ziegler-wiki-raw/acco
 - **Capital One savings — present:** `accounts/capital-one-savings/2026-11-24_HighYieldSavings...3912.csv`. It explicitly identifies the high-yield savings account ending in 3912.
 - **Discover card via Capital One — present:** `accounts/discover-card-capital-one/2026-11-17_transaction_download.csv`. It is an empty Capital One card export containing only column headers; payment transactions appear in the USAA checking export.
 - **Wells Fargo old checking — no raw file found.**
+
+## Raw-export workflow
+
+Steve manually downloads account exports as needed. Different exports may cover overlapping date ranges, so overlapping raw files are expected and should be preserved. A downstream processing step will de-duplicate matching transactions before categorization, indexing, or querying; do not treat duplicate raw rows as separate financial events.
