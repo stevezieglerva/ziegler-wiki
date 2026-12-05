@@ -27,9 +27,11 @@ class RecordingClient:
     def __init__(self, answers: dict[str, DecisionAnswer]) -> None:
         self.answers = answers
         self.calls = 0
+        self.classified_ids: list[list[str]] = []
 
     def classify(self, rows: list[Transaction], categories: list[str]) -> dict[str, DecisionAnswer]:
         self.calls += 1
+        self.classified_ids.append([row.transaction_id for row in rows])
         return {row.transaction_id: self.answers[row.transaction_id] for row in rows}
 
 
@@ -91,12 +93,24 @@ class FinancialTransactionsTest(unittest.TestCase):
         self.assertEqual(_rate_limit_delay(error), 7569.0)
 
     def test_cache_hit_avoids_repeat_classification(self) -> None:
-        row = Transaction("txn-1", "USAA Visa", "2026-01-01", "2026-01-01", "Store", "", "", Decimal("-9.99"), "9.99", "Posted", "a.csv", "2", transaction_kind="expense")
+        row = Transaction("txn-1", "USAA Visa", "2026-01-01", "2026-01-01", "Store", "", "", Decimal("-9.99"), "9.99", "Posted", "a.csv", "2", transaction_kind="expense", merchant_key="store")
         client = RecordingClient({"txn-1": DecisionAnswer("choice", "Fee", 0.95)})
         first, cache = classify_expenses([row], ["Fee"], "categories-v1", {"entries": {}}, client)
         second, _ = classify_expenses(first, ["Fee"], "categories-v1", cache, client)
         self.assertEqual(client.calls, 1)
         self.assertEqual(second[0].ynab_category, "Fee")
+
+    def test_reuses_one_classification_for_matching_merchants(self) -> None:
+        rows = [
+            Transaction("txn-1", "USAA Visa", "2026-01-01", "", "Store", "", "", Decimal("-9.99"), "9.99", "Posted", "a.csv", "2", transaction_kind="expense", merchant_key="store"),
+            Transaction("txn-2", "USAA Visa", "2026-01-02", "", "Store", "", "", Decimal("-4.99"), "4.99", "Posted", "a.csv", "3", transaction_kind="expense", merchant_key="store"),
+            Transaction("txn-3", "USAA Visa", "2026-01-03", "", "Other", "", "", Decimal("-2.99"), "2.99", "Posted", "a.csv", "4", transaction_kind="expense", merchant_key="other"),
+        ]
+        client = RecordingClient({"txn-1": DecisionAnswer("choice", "Fee", 0.95), "txn-3": DecisionAnswer("choice", "Groceries", 0.95)})
+        result, cache = classify_expenses(rows, ["Fee", "Groceries"], "categories-v1", {"entries": {}}, client)
+        self.assertEqual(client.classified_ids, [["txn-1", "txn-3"]])
+        self.assertEqual([row.ynab_category for row in result], ["Fee", "Fee", "Groceries"])
+        self.assertEqual(len(cache["entries"]), 2)
 
 
 if __name__ == "__main__":

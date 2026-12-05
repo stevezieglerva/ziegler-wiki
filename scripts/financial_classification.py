@@ -4,9 +4,10 @@ from dataclasses import dataclass, replace
 from typing import Protocol
 
 from .financial_api import DecisionAnswer
+from .financial_identity import merchant_key
 from .financial_models import Transaction
 
-CLASSIFIER_VERSION = "decisions-gpt-6-luna-v1"
+CLASSIFIER_VERSION = "decisions-gpt-6-luna-merchant-v1"
 CONFIDENCE_THRESHOLD = 0.80
 
 
@@ -28,8 +29,12 @@ class ClassificationResult:
 
 
 def cache_key(transaction: Transaction, category_version: str) -> str:
-    """Version cache entries by classifier and exact category list."""
-    return f"{CLASSIFIER_VERSION}:{category_version}:{transaction.transaction_id}"
+    """Version cache entries by classifier, categories, and normalized merchant."""
+    return f"{CLASSIFIER_VERSION}:{category_version}:merchant:{_merchant_key(transaction)}"
+
+
+def _merchant_key(transaction: Transaction) -> str:
+    return transaction.merchant_key or merchant_key(transaction.merchant)
 
 
 def result_from_answer(answer: DecisionAnswer, categories: set[str]) -> ClassificationResult:
@@ -73,32 +78,31 @@ def classify_expenses(
     cache: dict,
     client: DecisionClient | None,
 ) -> tuple[list[Transaction], dict]:
-    """Classify uncached expenses and update the sidecar cache."""
+    """Classify each uncached merchant once and update the sidecar cache."""
     entries = cache.setdefault("entries", {})
-    output: list[Transaction] = []
-    pending: list[Transaction] = []
-    cached_ids: set[str] = set()
-    for row in transactions:
+    output = list(transactions)
+    pending: dict[str, Transaction] = {}
+    pending_indices: dict[str, list[int]] = {}
+    for index, row in enumerate(transactions):
         if row.transaction_kind != "expense":
-            output.append(row)
             continue
         key = cache_key(row, category_version)
         if key in entries:
-            output.append(apply_result(row, _cache_result(entries[key]), "cache"))
-            cached_ids.add(row.transaction_id)
-        else:
-            pending.append(row)
-            output.append(row)
+            output[index] = apply_result(row, _cache_result(entries[key]), "cache")
+            continue
+        merchant_id = _merchant_key(row)
+        pending.setdefault(merchant_id, row)
+        pending_indices.setdefault(merchant_id, []).append(index)
     if pending:
-        results = _call_client(client, pending, categories)
-        for index, row in enumerate(output):
-            if row.transaction_id not in {item.transaction_id for item in pending}:
-                continue
-            answer = results.get(row.transaction_id, DecisionAnswer("error"))
+        representatives = list(pending.values())
+        results = _call_client(client, representatives, categories)
+        for merchant_id, representative in pending.items():
+            answer = results.get(representative.transaction_id, DecisionAnswer("error"))
             result = result_from_answer(answer, set(categories))
-            output[index] = apply_result(row, result)
+            for index in pending_indices[merchant_id]:
+                output[index] = apply_result(output[index], result)
             if result.source != "decisions_api_error":
-                entries[cache_key(row, category_version)] = {
+                entries[cache_key(representative, category_version)] = {
                     "status": result.status,
                     "suggestion": result.suggestion,
                     "confidence": result.confidence,
@@ -106,7 +110,6 @@ def classify_expenses(
                 }
     cache["classifier_version"] = CLASSIFIER_VERSION
     cache["category_version"] = category_version
-    del cached_ids
     return output, cache
 
 
