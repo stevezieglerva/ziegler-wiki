@@ -2,7 +2,7 @@
 
 set -Eeuo pipefail
 
-readonly SECRET_ID="${ZIEGLER_SECRET_ID:-ziegler-secrets-collection/openai/apikey}"
+readonly PARAMETER_NAME="${ZIEGLER_PARAMETER_NAME:-ziegler-secrets-collection/openai/apikey}"
 readonly AWS_PROFILE_NAME="${ZIEGLER_AWS_PROFILE:-default}"
 readonly AWS_REGION_NAME="${ZIEGLER_AWS_REGION:-us-east-1}"
 
@@ -34,7 +34,7 @@ cleanup() {
 
 trap cleanup EXIT
 
-printf 'New value for %s: ' "$SECRET_ID" >&2
+printf 'New value for %s: ' "$PARAMETER_NAME" >&2
 IFS= read -r -s secret_value </dev/tty
 printf '\n' >&2
 
@@ -52,22 +52,22 @@ if [[ "$secret_value" != "$confirmation" ]]; then
     exit 1
 fi
 
-payload_file="$(mktemp -t ziegler-secrets-input.XXXXXX)"
+payload_file="$(mktemp -t ziegler-parameter-input.XXXXXX)"
 chmod 600 "$payload_file"
 
 jq -cn \
-    --arg secret_id "$SECRET_ID" \
-    --arg secret_string "$secret_value" \
-    '{SecretId: $secret_id, SecretString: $secret_string}' > "$payload_file"
+    --arg parameter_name "$PARAMETER_NAME" \
+    --arg parameter_value "$secret_value" \
+    '{Name: $parameter_name, Value: $parameter_value, Type: "SecureString", Overwrite: true}' > "$payload_file"
 
 version_id="$(
-    aws secretsmanager put-secret-value \
+    aws ssm put-parameter \
         --profile "$AWS_PROFILE_NAME" \
         --region "$AWS_REGION_NAME" \
         --cli-input-json "file://$payload_file" \
         --no-cli-pager \
-        --query VersionId \
+        --query Version \
         --output text
 )"
 
-printf 'Updated %s (version %s).\n' "$SECRET_ID" "$version_id"
+printf 'Updated %s (version %s).\n' "$PARAMETER_NAME" "$version_id"
