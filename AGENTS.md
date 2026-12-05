@@ -41,3 +41,9 @@ The current raw-file inventory is organized under `data/00-ziegler-wiki-raw/acco
 ## Raw-export workflow
 
 Steve manually downloads account exports as needed. Different exports may cover overlapping date ranges, so overlapping raw files are expected and should be preserved. A downstream processing step will de-duplicate matching transactions before categorization, indexing, or querying; do not treat duplicate raw rows as separate financial events.
+
+## Project context notes
+
+Read the relevant files under `.context/` when a task touches their subject matter. Keep this inventory synchronized whenever files are added or removed.
+
+- [`.context/recurring-financial-payments.md`](.context/recurring-financial-payments.md) — recurring and scheduled financial activity; revalidate against the consolidated ledger when newer financial exports are added.
