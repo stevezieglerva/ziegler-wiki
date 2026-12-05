@@ -30,11 +30,10 @@ Use these account identities when classifying or querying financial information:
 
 ## Raw financial-file coverage
 
-The current raw-file inventory is under `data/00-ziegler-wiki-raw/`:
+The current raw-file inventory is organized under `data/00-ziegler-wiki-raw/accounts/`:
 
-- **USAA checking — present:** `bk_download.csv`. It contains payroll, bill payments, and payments to the USAA Visa and Discover card.
-- **USAA Visa — present:** `bk_download (1).csv`. It contains card purchases, automatic payments, and reward-point activity; payment amounts match entries in the USAA checking export.
-- **Capital One savings — present:** `2026-11-24_HighYieldSavings...3912.csv`. It explicitly identifies the high-yield savings account ending in 3912.
-- **Discover card via Capital One — no standalone raw file:** only payment transactions appear in the USAA checking export.
+- **USAA checking — present:** `accounts/usaa-checking/bk_download.csv`. It contains payroll, bill payments, and payments to the USAA Visa and Discover card.
+- **USAA Visa — present:** `accounts/usaa-visa/bk_download (1).csv`. It contains card purchases, automatic payments, and reward-point activity; payment amounts match entries in the USAA checking export.
+- **Capital One savings — present:** `accounts/capital-one-savings/2026-11-24_HighYieldSavings...3912.csv`. It explicitly identifies the high-yield savings account ending in 3912.
+- **Discover card via Capital One — present:** `accounts/discover-card-capital-one/2026-11-17_transaction_download.csv`. It is an empty Capital One card export containing only column headers; payment transactions appear in the USAA checking export.
 - **Wells Fargo old checking — no raw file found.**
-- **Unassigned empty export:** `2026-11-17_transaction_download.csv` contains only column headers and no transactions, so do not treat it as populated account data.
