@@ -14,7 +14,7 @@ def parse_date(value: str) -> str:
     clean = (value or "").strip()
     if not clean:
         return ""
-    for pattern in ("%Y-%m-%d", "%m/%d/%Y", "%m/%d/%y"):
+    for pattern in ("%Y-%m-%d", "%m/%d/%Y", "%m/%d/%y", "%b %d, %Y"):
         try:
             return datetime.strptime(clean, pattern).date().isoformat()
         except ValueError:

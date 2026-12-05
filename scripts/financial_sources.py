@@ -3,6 +3,7 @@
 from pathlib import Path
 
 from .financial_models import Transaction
+from .financial_text import normalize_text_file
 from .financial_parsing import (
     Parser,
     SourceValues,
@@ -118,9 +119,14 @@ def normalize_file(path: Path, input_dir: Path) -> list[Transaction]:
 
 
 def scan_transactions(input_dir: Path) -> list[Transaction]:
-    """Scan supported account CSVs in deterministic path order."""
-    files = sorted(input_dir.rglob("*.csv"))
+    """Scan supported account exports and pasted pages in path order."""
+    files = sorted(path for path in input_dir.rglob("*") if path.suffix in {".csv", ".txt"})
     rows = []
     for path in files:
-        rows.extend(normalize_file(path, input_dir))
+        account = account_name(path)
+        source = source_name(path, input_dir)
+        if path.suffix == ".txt":
+            rows.extend(normalize_text_file(path, account, source))
+        else:
+            rows.extend(normalize_file(path, input_dir))
     return rows
