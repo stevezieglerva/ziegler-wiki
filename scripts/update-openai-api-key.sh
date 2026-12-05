@@ -2,7 +2,7 @@
 
 set -Eeuo pipefail
 
-readonly PARAMETER_NAME="${ZIEGLER_PARAMETER_NAME:-ziegler-secrets-collection/openai/apikey}"
+readonly PARAMETER_NAME="${ZIEGLER_PARAMETER_NAME:-/ziegler-secrets-collection/openai/apikey}"
 readonly AWS_PROFILE_NAME="${ZIEGLER_AWS_PROFILE:-default}"
 readonly AWS_REGION_NAME="${ZIEGLER_AWS_REGION:-us-east-1}"
 

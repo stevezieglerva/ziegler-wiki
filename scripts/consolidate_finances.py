@@ -46,7 +46,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 def build_client() -> OpenAIDecisionsClient:
     """Create the API client after retrieving the key at runtime."""
-    parameter_name = "ziegler-secrets-collection/openai/apikey"
+    parameter_name = "/ziegler-secrets-collection/openai/apikey"
     api_key = AwsParameterProvider(parameter_name).get()
     return OpenAIDecisionsClient(api_key)
 

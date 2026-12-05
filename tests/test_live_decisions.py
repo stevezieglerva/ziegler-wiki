@@ -15,7 +15,7 @@ from scripts.financial_secrets import AwsParameterProvider
 )
 class LiveDecisionsTest(unittest.TestCase):
     def test_small_real_decisions_request(self) -> None:
-        key = AwsParameterProvider("ziegler-secrets-collection/openai/apikey").get()
+        key = AwsParameterProvider("/ziegler-secrets-collection/openai/apikey").get()
         row = Transaction(
             "live-fixture", "fixture", "2026-01-01", "2026-01-01", "Example merchant",
             "", "", Decimal("-1.00"), "1.00", "Posted", "fixture.csv", "2",
