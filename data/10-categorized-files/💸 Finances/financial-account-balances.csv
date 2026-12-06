@@ -1,0 +1,4 @@
+account,as_of_date,balance_type,balance,available_credit,credit_limit,source_file
+Capital One savings,2026-12-05,available_balance,15885.30,,,accounts/capital-one-savings/2026-12-05-capital-one-savings-account-page.txt
+USAA checking,2026-12-05,available_balance,18778.60,,,accounts/usaa-checking/2026-12-05-usaa-checking-account-page.txt
+USAA Visa,2026-12-05,current_balance,4037.26,15910.00,20000.00,accounts/usaa-visa/2026-12-05-usaa-visa-account-page.txt

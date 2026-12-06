@@ -2,7 +2,8 @@
 
 from pathlib import Path
 
-from .financial_models import Transaction
+from .financial_balances import normalize_balance_file
+from .financial_models import AccountBalance, Transaction
 from .financial_text import normalize_text_file
 from .financial_parsing import (
     Parser,
@@ -130,3 +131,16 @@ def scan_transactions(input_dir: Path) -> list[Transaction]:
         else:
             rows.extend(normalize_file(path, input_dir))
     return rows
+
+
+def scan_account_balances(input_dir: Path) -> list[AccountBalance]:
+    """Scan dated account-page pastes for balance snapshots."""
+    files = sorted(input_dir.rglob("*.txt"))
+    balances = []
+    for path in files:
+        account = account_name(path)
+        source = source_name(path, input_dir)
+        balance = normalize_balance_file(path, account, source)
+        if balance is not None:
+            balances.append(balance)
+    return balances

@@ -7,7 +7,7 @@ import tempfile
 from pathlib import Path
 from typing import Any, Iterable
 
-from .financial_models import CSV_COLUMNS, Transaction
+from .financial_models import BALANCE_COLUMNS, CSV_COLUMNS, AccountBalance, Transaction
 
 
 def _atomic_write(path: Path, content: str) -> None:
@@ -29,6 +29,20 @@ def write_transactions(path: Path, rows: Iterable[Transaction]) -> None:
     ) as handle:
         temporary = Path(handle.name)
         writer = csv.DictWriter(handle, fieldnames=CSV_COLUMNS, lineterminator="\n")
+        writer.writeheader()
+        for row in rows:
+            writer.writerow(row.as_csv_row())
+    os.replace(temporary, path)
+
+
+def write_balances(path: Path, rows: Iterable[AccountBalance]) -> None:
+    """Write dated account balance snapshots as a stable CSV."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(
+        "w", encoding="utf-8", newline="", dir=path.parent, delete=False
+    ) as handle:
+        temporary = Path(handle.name)
+        writer = csv.DictWriter(handle, fieldnames=BALANCE_COLUMNS, lineterminator="\n")
         writer.writeheader()
         for row in rows:
             writer.writerow(row.as_csv_row())

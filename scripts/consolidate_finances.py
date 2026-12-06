@@ -14,8 +14,8 @@ if __package__ in (None, ""):
     from scripts.financial_dedupe import deduplicate
     from scripts.financial_rules import apply_local_rules
     from scripts.financial_secrets import AwsParameterProvider
-    from scripts.financial_sources import scan_transactions
-    from scripts.financial_storage import load_cache, write_cache, write_transactions
+    from scripts.financial_sources import scan_account_balances, scan_transactions
+    from scripts.financial_storage import load_cache, write_balances, write_cache, write_transactions
 else:
     from .financial_api import OpenAIDecisionsClient
     from .financial_categories import load_category_config
@@ -23,13 +23,14 @@ else:
     from .financial_dedupe import deduplicate
     from .financial_rules import apply_local_rules
     from .financial_secrets import AwsParameterProvider
-    from .financial_sources import scan_transactions
-    from .financial_storage import load_cache, write_cache, write_transactions
+    from .financial_sources import scan_account_balances, scan_transactions
+    from .financial_storage import load_cache, write_balances, write_cache, write_transactions
 
 LOGGER = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_INPUT = ROOT / "data/00-ziegler-wiki-raw/accounts"
 DEFAULT_OUTPUT = ROOT / "data/10-categorized-files/💸 Finances/financial-transactions.csv"
+DEFAULT_BALANCES = ROOT / "data/10-categorized-files/💸 Finances/financial-account-balances.csv"
 DEFAULT_CACHE = ROOT / "data/10-categorized-files/💸 Finances/financial-transactions-classification-cache.json"
 CATEGORY_CONFIG = Path(__file__).resolve().with_name("ynab_categories.json")
 
@@ -39,6 +40,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input-dir", type=Path, default=DEFAULT_INPUT)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--balances", type=Path, default=DEFAULT_BALANCES)
     parser.add_argument("--cache", type=Path, default=DEFAULT_CACHE)
     parser.add_argument("--offline", action="store_true", help="Skip Decisions API classification")
     return parser.parse_args(argv)
@@ -59,6 +61,7 @@ def run(args: argparse.Namespace) -> int:
     client = None if args.offline else build_client()
     rows, cache = classify_expenses(rows, categories, category_version, cache, client)
     write_transactions(args.output, rows)
+    write_balances(args.balances, scan_account_balances(args.input_dir))
     write_cache(args.cache, cache)
     LOGGER.info("Wrote %d transactions to %s", len(rows), args.output)
     return 0
