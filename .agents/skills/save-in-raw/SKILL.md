@@ -1,6 +1,6 @@
 ---
 name: save-in-raw
-description: Save user-provided copied or pasted text as an untouched, date-stamped raw file in the best existing subject folder. Use when the user asks to save text in raw, save a raw page snapshot, or preserve content for later processing.
+description: Save user-provided or website-copied text as an untouched, date-stamped raw file. Route account-website pastes to the account's website_test_paste folder. Use when the user asks to save text in raw, save a raw page snapshot, or preserve content for later processing.
 ---
 
 # Save Text in Raw
@@ -11,7 +11,9 @@ Save the requested text without categorizing, summarizing, or transforming it. T
 
 Choose the project-relative destination from the content:
 
-- If the text clearly belongs to an existing subject directory under `data/00-ziegler-wiki-raw/`, use that directory. For example, the USAA Visa account-page text belongs in `data/00-ziegler-wiki-raw/accounts/usaa-visa/` alongside the Visa exports.
+- If the text was copied from a financial account website, use that account's `website_test_paste/` subfolder under `data/00-ziegler-wiki-raw/accounts/`. For example, USAA Visa website text belongs in `data/00-ziegler-wiki-raw/accounts/usaa-visa/website_test_paste/`.
+- Keep downloaded source files such as PDFs and CSVs in the account folder or its existing subfolders; `website_test_paste/` is for text copied from a website.
+- For other text that clearly belongs to an existing subject directory under `data/00-ziegler-wiki-raw/`, use that directory.
 - If no existing subject directory fits, use `data/00-ziegler-wiki-raw/text/`.
 
 Create the selected directory if it does not exist. Keep raw text under `data/00-ziegler-wiki-raw/`, not `data/10-categorized-files/`, because raw content is an input to later organization and indexing.

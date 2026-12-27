@@ -42,6 +42,8 @@ The current raw-file inventory is organized under `data/00-ziegler-wiki-raw/acco
 
 Steve manually downloads account exports as needed. Different exports may cover overlapping date ranges, so overlapping raw files are expected and should be preserved. A downstream processing step will de-duplicate matching transactions before categorization, indexing, or querying; do not treat duplicate raw rows as separate financial events.
 
+Each account has a `website_test_paste/` subfolder for verbatim text copied from that account's website. Keep downloaded source files in the account folder or its existing subfolders.
+
 ## Project context notes
 
 Read the relevant files under `.context/` when a task touches their subject matter. Keep this inventory synchronized whenever files are added or removed.
