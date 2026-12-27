@@ -33,7 +33,7 @@ Use these account identities when classifying or querying financial information:
 The current raw-file inventory is organized under `data/00-ziegler-wiki-raw/accounts/`:
 
 - **USAA checking — present:** `accounts/usaa-checking/bk_download.csv`. It contains payroll, bill payments, and payments to the USAA Visa and Discover card.
-- **USAA Visa — present:** `accounts/usaa-visa/bk_download (1).csv`. It contains card purchases, automatic payments, and reward-point activity; payment amounts match entries in the USAA checking export.
+- **USAA Visa — present:** `accounts/usaa-visa/bk_download (1).csv` and monthly PDF statements for January–December 2026 under `accounts/usaa-visa/statements/` (with a duplicate April statement). The CSV contains card purchases, automatic payments, and reward-point activity; payment amounts match entries in the USAA checking export.
 - **Capital One savings — present:** `accounts/capital-one-savings/2026-11-24_HighYieldSavings...3912.csv`. It explicitly identifies the high-yield savings account ending in 3912.
 - **Discover card via Capital One — present:** `accounts/discover-card-capital-one/2026-11-17_transaction_download.csv`. It is an empty Capital One card export containing only column headers; payment transactions appear in the USAA checking export.
 - **Wells Fargo old checking — no raw file found.**
