@@ -34,8 +34,8 @@ The current raw-file inventory is organized under `data/00-ziegler-wiki-raw/acco
 
 - **USAA checking — present:** `accounts/usaa-checking/bk_download.csv` and a copied website account-page snapshot under `accounts/usaa-checking/website_test_paste/`. It contains payroll, bill payments, and payments to the USAA Visa and Discover card.
 - **USAA Visa — present:** `accounts/usaa-visa/bk_download (1).csv`, monthly PDF statements with matching Markdown conversions for January–December 2026 under `accounts/usaa-visa/statements/` (with a duplicate April statement), and a copied website account-page snapshot under `accounts/usaa-visa/website_test_paste/`. The CSV contains card purchases, automatic payments, and reward-point activity; payment amounts match entries in the USAA checking export.
-- **Capital One savings — present:** `accounts/capital-one-savings/2026-11-24_HighYieldSavings...3912.csv`. It explicitly identifies the high-yield savings account ending in 3912.
-- **Discover card via Capital One — present:** `accounts/discover-card-capital-one/2026-11-17_transaction_download.csv`. It is an empty Capital One card export containing only column headers; payment transactions appear in the USAA checking export.
+- **Capital One savings — present:** `accounts/capital-one-savings/2026-11-24_HighYieldSavings...3912.csv` and a copied website account-page snapshot under `accounts/capital-one-savings/website_test_paste/`. The CSV explicitly identifies the high-yield savings account ending in 3912.
+- **Discover card via Capital One — present:** `accounts/discover-card-capital-one/2026-11-17_transaction_download.csv` and a copied website account-page snapshot for the card ending in 7837 under `accounts/discover-card-capital-one/website_test_paste/`. The CSV is an empty Capital One card export containing only column headers; payment transactions appear in the USAA checking export.
 - **Wells Fargo old checking — no raw file found.**
 
 ## Raw-export workflow
