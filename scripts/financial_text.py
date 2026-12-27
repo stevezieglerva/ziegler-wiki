@@ -6,6 +6,7 @@ import re
 
 from .financial_models import Transaction
 from .financial_parsing import SourceValues, make_transaction, parse_amount, parse_date
+from .financial_text_discover import parse_discover_card_page
 from .financial_text_savings import parse_savings_page
 
 DATE_PREFIX = re.compile(r"^(?P<date>[A-Z][a-z]{2} \d{2}, \d{4})(?P<tail>.*)$")
@@ -126,6 +127,8 @@ def normalize_text_file(path: Path, account: str, source: str) -> list[Transacti
         return parse_usaa_visa_page(account, source, lines)
     if account == "USAA checking":
         return parse_usaa_checking_page(account, source, lines)
+    if account == "Discover card via Capital One":
+        return parse_discover_card_page(account, source, lines)
     if account == "Capital One savings":
         return parse_savings_page(account, source, lines)
     raise ValueError(f"Unsupported financial text source: {path}")
