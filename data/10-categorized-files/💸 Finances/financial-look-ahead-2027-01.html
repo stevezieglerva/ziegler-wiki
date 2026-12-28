@@ -139,19 +139,20 @@
     </section>
 
     <aside class="notice" aria-label="Forecast uncertainty">
-      <p><strong>Discover amount is not available in the current account page.</strong> The Jan 22–24 range uses the five observed August–December checking payments ($8,828.41–$11,367.34). It is a scenario, not a known bill amount. The 233-row Discover CSV and Dec 27 webpage cover Aug 31–Dec 26. They do not establish a dependable early-month autopay cadence. GiftHealth/LillyDirect charged $454.36 on Sep 4 and Dec 20, but two unevenly spaced charges do not support a January estimate. The USAA Visa row uses the $3,098.84 statement balance due Jan 13 and assumes the statement is paid in full.</p>
+      <p><strong>Discover amount is not available in the current account page.</strong> The Jan 22–24 range uses the five observed August–December checking payments ($8,828.41–$11,367.34). It is a scenario, not a known bill amount. The latest 2026 Discover CSV and Dec 27 webpage do not confirm early-month recurring charges. Older YNAB archives show Triangle Aquatic Center on Jan 1, Apple on Jan 4, and HomeTeam Pest Defense on Jan 5 in each of October–December 2025. Those historical patterns are listed below for reference; their current status is unverified. The USAA Visa row uses the $3,098.84 statement balance due Jan 13 and assumes the statement is paid in full.</p>
     </aside>
 
     <section aria-labelledby="calendar-heading">
       <h2 class="section-heading" id="calendar-heading">Expected checking and card activity</h2>
       <div class="weeks">
         <article class="week-card">
-          <header class="week-head"><h3>Dec 27 – Jan 3</h3><p>Opening balance, card autopay, and mortgage</p></header>
+          <header class="week-head"><h3>Dec 27 – Jan 3</h3><p>Opening balance, card charges, and mortgage</p></header>
           <div class="week-body">
             <ul class="event-list">
               <li class="event"><span class="event-name">Available balance<span class="event-date">Dec 27 · current snapshot</span></span><span class="amount neutral">$12,367.61</span><span class="tag tag-known">Opening balance</span></li>
-              <li class="event"><span class="event-name">Amazon Web Services<span class="event-date">Jan 1–2 · charged to USAA Visa</span></span><span class="amount card-charge">~$72–$138</span><span class="tag tag-estimate">Card autopay · not a checking debit</span></li>
               <li class="event"><span class="event-name">ICF payroll<span class="event-date">Dec 31 · expected</span></span><span class="amount income">+$7,904.84</span><span class="tag tag-estimate">Expected cadence</span></li>
+              <li class="event"><span class="event-name">Triangle Aquatic Center<span class="event-date">Jan 1 · historical YNAB pattern · Discover</span></span><span class="amount card-charge">$492.50</span><span class="tag tag-estimate">Oct–Nov 2025: $363; Dec: $492.50. Current status unverified.</span></li>
+              <li class="event"><span class="event-name">Amazon Web Services<span class="event-date">Jan 1–2 · charged to USAA Visa</span></span><span class="amount card-charge">~$72–$138</span><span class="tag tag-estimate">Card autopay · not a checking debit</span></li>
               <li class="event"><span class="event-name">Bank of America mortgage<span class="event-date">Jan 2 · usual posting date</span></span><span class="amount outflow">−$6,031.78</span><span class="tag tag-estimate">Recurring amount</span></li>
             </ul>
             <p class="week-total">Projected checking after listed checking events<strong>~$14,200</strong></p>
@@ -159,9 +160,11 @@
         </article>
 
         <article class="week-card">
-          <header class="week-head"><h3>Jan 4 – 10</h3><p>Automatic card charge</p></header>
+          <header class="week-head"><h3>Jan 4 – 10</h3><p>Historical Discover charges and current card activity</p></header>
           <div class="week-body">
             <ul class="event-list">
+              <li class="event"><span class="event-name">Apple<span class="event-date">Jan 4 · historical YNAB pattern · Discover</span></span><span class="amount card-charge">$0.99</span><span class="tag tag-estimate">Same amount Oct–Dec 2025; current status unverified.</span></li>
+              <li class="event"><span class="event-name">HomeTeam Pest Defense<span class="event-date">Jan 5 · historical YNAB pattern · Discover</span></span><span class="amount card-charge">$43.38</span><span class="tag tag-estimate">Same amount Oct–Dec 2025; current status unverified.</span></li>
               <li class="event"><span class="event-name">Uber One<span class="event-date">Jan 6 · charged to USAA Visa</span></span><span class="amount card-charge">$9.99</span><span class="tag tag-estimate">Monthly card autopay</span></li>
               <li class="event"><span class="event-name">Enbridge timing window begins<span class="event-date">Expected Jan 9–15 · direct from checking</span></span><span class="amount">—</span><span class="tag">Amount shown next week</span></li>
             </ul>
@@ -215,6 +218,7 @@
       <ul>
         <li>Starting balance: latest USAA checking available-balance snapshot, as of Dec 27, 2026.</li>
         <li>Transactions and recurring patterns: consolidated ledger through Dec 26, 2026 and the recurring-payment notes.</li>
+        <li>Historical early-month Discover pattern: YNAB October, November, and December 2025 snapshots show Triangle Aquatic Center on the 1st, Apple on the 4th, and HomeTeam Pest Defense on the 5th. The amounts shown are the latest archived values; the current 2026 account history does not confirm these bills remain active.</li>
         <li>USAA Visa statement balance and due date: account-page capture dated Dec 27, 2026. Full statement payment is modeled from the user's stated monthly-payoff plan.</li>
         <li>Discover sources: empty Aug 31 and Nov 17 exports, a 55-row Dec 5 export, a 233-row Dec 27 export, and the Dec 27 webpage capture. Overlap is retained in raw files and deduplicated in the ledger.</li>
         <li>Payroll dates are projected every 14 days from the Dec 17 deposit. Repeating bill dates are shown as observed windows.</li>
