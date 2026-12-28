@@ -38,12 +38,15 @@ The current raw-file inventory is organized under `data/00-ziegler-wiki-raw/acco
 - **E*TRADE — present:** a copied website account-page snapshot under `accounts/investment_etrade/website_test_paste/`, covering the Stock Plan and Individual Brokerage accounts.
 - **T. Rowe Price — present:** a copied website account-page snapshot under `accounts/investment_troweprice/website_test_paste/`, covering General Investments and Small Business Retirement accounts.
 - **Vanguard — present:** a copied performance-balances page under `accounts/investment_vanguard/website_test_paste/`.
+- **YNAB archive — present:** copies of the October, November, and December 2025 JSON exports are under `accounts/ynab_archive/`.
 - **Discover card via Capital One — present:** transaction exports `accounts/discover-card-capital-one/2026-08-31_transaction_download.csv` and `2026-11-17_transaction_download.csv` (both header-only), the 55-row `2026-12-05_transaction_download.csv` (2026-11-06 through 2026-12-03), and the 233-row `2026-12-27_transaction_download.csv` (2026-08-31 through 2026-12-24). A copied website account-page snapshot for card ending in 7837 is under `accounts/discover-card-capital-one/website_test_paste/2026-12-27-discover-card-capital-one-account-page.txt`, with posted activity through 2026-12-26. The exports and website capture overlap; preserve all sources and let consolidation de-duplicate matching transactions. Card payments appear in the USAA checking export.
 - **Wells Fargo old checking — no raw file found.**
 
 ## Raw-export workflow
 
 Steve manually downloads account exports as needed. Different exports may cover overlapping date ranges, so overlapping raw files are expected and should be preserved. A downstream processing step will de-duplicate matching transactions before categorization, indexing, or querying; do not treat duplicate raw rows as separate financial events.
+
+YNAB has been used for some time to collect transactions from all accounts. It stopped tracking the Discover card around mid-2026, so YNAB data is incomplete for Discover after that point. Use the Discover account's direct exports for later transactions.
 
 Each account has a `website_test_paste/` subfolder for verbatim text copied from that account's website. Keep downloaded source files in the account folder or its existing subfolders.
 
