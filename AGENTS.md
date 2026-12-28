@@ -50,6 +50,10 @@ YNAB has been used for some time to collect transactions from all accounts. It s
 
 Each account has a `website_test_paste/` subfolder for verbatim text copied from that account's website. Keep downloaded source files in the account folder or its existing subfolders.
 
+## Sister YNAB project
+
+The sibling money/YNAB project is [`../ynab`](../ynab/README.md). Its [`process.py`](../ynab/process.py) fetches the configured budget's transaction list from the YNAB API by default when run as `python3 process.py YYYY-MM`, and saves the response as a month-stamped JSON file under that repo's `data/` directory. This is a fresh budget transaction-list fetch, not a request for only one newest transaction. Passing `--skip-download` uses cached data instead.
+
 ## Project context notes
 
 Read the relevant files under `.context/` when a task touches their subject matter. Keep this inventory synchronized whenever files are added or removed.
