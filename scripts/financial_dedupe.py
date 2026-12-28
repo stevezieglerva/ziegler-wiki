@@ -5,6 +5,7 @@ from itertools import groupby
 
 from .financial_identity import transaction_id
 from .financial_models import Transaction
+from .financial_text_export_dedupe import collapse_text_export_duplicates
 
 PENDING_POSTED_WINDOW_DAYS = 7
 
@@ -49,33 +50,6 @@ def _merge(rows: list[Transaction]) -> Transaction:
 def _collapse_exact(rows: list[Transaction]) -> list[Transaction]:
     ordered = sorted(rows, key=_exact_key)
     return [_merge(list(group)) for _, group in groupby(ordered, key=_exact_key)]
-
-
-def _text_export_duplicate(left: Transaction, right: Transaction) -> bool:
-    """Match abbreviated savings-page descriptions to CSV descriptions."""
-    if left.account != "Capital One savings" or right.account != left.account:
-        return False
-    if left.transaction_date != right.transaction_date or left.signed_amount != right.signed_amount:
-        return False
-    if (".txt" in left.source_file) == (".txt" in right.source_file):
-        return False
-    if not left.merchant_key or not right.merchant_key:
-        return False
-    return left.merchant_key in right.merchant_key or right.merchant_key in left.merchant_key
-
-
-def _collapse_text_export_duplicates(rows: list[Transaction]) -> list[Transaction]:
-    result: list[Transaction] = []
-    for row in rows:
-        match = next(
-            (index for index, existing in enumerate(result) if _text_export_duplicate(existing, row)),
-            None,
-        )
-        if match is None:
-            result.append(row)
-        else:
-            result[match] = _merge([result[match], row])
-    return result
 
 
 def _same_transaction(left: Transaction, right: Transaction) -> bool:
@@ -126,7 +100,9 @@ def _collapse_pending_posted(rows: list[Transaction]) -> list[Transaction]:
 
 def deduplicate(rows: list[Transaction]) -> list[Transaction]:
     """Deduplicate only within an account and assign stable transaction IDs."""
-    collapsed = _collapse_pending_posted(_collapse_text_export_duplicates(_collapse_exact(rows)))
+    collapsed = _collapse_pending_posted(
+        collapse_text_export_duplicates(_collapse_exact(rows), _merge)
+    )
     identified = [row.with_fields(transaction_id=transaction_id(row)) for row in collapsed]
     return sorted(
         identified,

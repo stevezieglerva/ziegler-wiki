@@ -29,6 +29,6 @@ Create a readable HTML calendar showing how identified income and bills may affe
 
 - Write a standalone, responsive HTML report to `data/10-categorized-files/💸 Finances/financial-look-ahead-YYYY-MM.html`, using the forecast month in the filename. Do not overwrite older month reports.
 - Use a compact cash-flow calendar with summary cards and week-grouped events, following the v7 calendar-bill-map idea: projected checking low point, next paycheck, income and outflows, and an explicit estimate legend.
-- Show the opening available balance in neutral gray, separate from income and bills. Include the early-month automated-charge lane when supported by recent activity; identify the destination account/card for each charge.
+- Show the opening available balance in neutral gray, separate from income and bills. Include recurring card charges throughout the forecast, especially early-month activity, and identify the destination account/card for each charge.
 - Include the balance as-of date, forecast window, input files, dated assumptions, and any material unknown payment. Keep the numbers readable without relying on color alone.
 - Follow the local HTML guidance referenced by `AGENTS.md` when creating the page. Do not schedule or initiate actual payments.

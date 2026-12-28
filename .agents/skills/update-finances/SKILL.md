@@ -22,4 +22,4 @@ Refresh the generated finance summaries from raw files under `data/00-ziegler-wi
 
 ## Duplicate handling
 
-Keep overlapping raw exports. `scripts/financial_dedupe.py` merges exact matches within an account using normalized merchant, signed amount, and transaction date; it also reconciles pending-to-posted matches within seven days. Merged rows retain provenance from their source files. Do not delete or edit raw rows to remove duplicates.
+Keep overlapping raw exports. `scripts/financial_dedupe.py` merges exact matches within an account using normalized merchant, signed amount, and transaction date, and reconciles pending-to-posted matches within seven days. `scripts/financial_text_export_dedupe.py` also matches Discover CSV rows to website rows when the posted date is the same but the page uses it as the transaction date. Merged rows retain provenance from their source files. Do not delete or edit raw rows to remove duplicates.

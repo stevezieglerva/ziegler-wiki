@@ -139,11 +139,11 @@
     </section>
 
     <aside class="notice" aria-label="Forecast uncertainty">
-      <p><strong>Discover amount is not available in the current account page.</strong> The Jan 22–24 range uses the five observed August–December checking payments ($8,828.41–$11,367.34). It is a scenario, not a known bill amount. Discover exports cover Nov 6–Dec 26, but that history does not confirm a dependable early-month autopay by merchant. The USAA Visa row uses the $3,098.84 statement balance due Jan 13 and assumes the statement is paid in full.</p>
+      <p><strong>Discover amount is not available in the current account page.</strong> The Jan 22–24 range uses the five observed August–December checking payments ($8,828.41–$11,367.34). It is a scenario, not a known bill amount. The 233-row Discover CSV and Dec 27 webpage cover Aug 31–Dec 26. They do not establish a dependable early-month autopay cadence. GiftHealth/LillyDirect charged $454.36 on Sep 4 and Dec 20, but two unevenly spaced charges do not support a January estimate. The USAA Visa row uses the $3,098.84 statement balance due Jan 13 and assumes the statement is paid in full.</p>
     </aside>
 
     <section aria-labelledby="calendar-heading">
-      <h2 class="section-heading" id="calendar-heading">Expected checking activity</h2>
+      <h2 class="section-heading" id="calendar-heading">Expected checking and card activity</h2>
       <div class="weeks">
         <article class="week-card">
           <header class="week-head"><h3>Dec 27 – Jan 3</h3><p>Opening balance, card autopay, and mortgage</p></header>
@@ -154,7 +154,7 @@
               <li class="event"><span class="event-name">ICF payroll<span class="event-date">Dec 31 · expected</span></span><span class="amount income">+$7,904.84</span><span class="tag tag-estimate">Expected cadence</span></li>
               <li class="event"><span class="event-name">Bank of America mortgage<span class="event-date">Jan 2 · usual posting date</span></span><span class="amount outflow">−$6,031.78</span><span class="tag tag-estimate">Recurring amount</span></li>
             </ul>
-            <p class="week-total">Projected balance after listed events<strong>~$14,200</strong></p>
+            <p class="week-total">Projected checking after listed checking events<strong>~$14,200</strong></p>
           </div>
         </article>
 
@@ -178,9 +178,10 @@
               <li class="event"><span class="event-name">OpenAI<span class="event-date">Jan 12 · charged to USAA Visa</span></span><span class="amount card-charge">$20.00</span><span class="tag tag-estimate">Monthly card autopay</span></li>
               <li class="event"><span class="event-name">USAA Visa statement balance<span class="event-date">Jan 13 · due date</span></span><span class="amount outflow">−$3,098.84</span><span class="tag tag-known">Current statement</span></li>
               <li class="event"><span class="event-name">ICF payroll<span class="event-date">Jan 14 · expected</span></span><span class="amount income">+$7,904.84</span><span class="tag tag-estimate">Expected cadence</span></li>
+              <li class="event"><span class="event-name">USAA Insurance Payment<span class="event-date">Jan 15 · charged to USAA Visa</span></span><span class="amount card-charge">Amount varies</span><span class="tag tag-estimate">Dec $120.99; Aug–Nov $435.24</span></li>
               <li class="event"><span class="event-name">AT&amp;T<span class="event-date">Jan 16–17 window</span></span><span class="amount outflow">−$246.76</span><span class="tag tag-estimate">Recent amount</span></li>
             </ul>
-            <p class="week-total">Projected balance after listed events<strong>~$18,300</strong></p>
+            <p class="week-total">Projected checking after listed checking events<strong>~$18,300</strong></p>
           </div>
         </article>
 
@@ -200,9 +201,10 @@
           <header class="week-head"><h3>Jan 25 – 31</h3><p>Next payroll after Discover</p></header>
           <div class="week-body">
             <ul class="event-list">
+              <li class="event"><span class="event-name">Xbox<span class="event-date">Jan 25 · charged to USAA Visa</span></span><span class="amount card-charge">$22.99</span><span class="tag tag-estimate">Monthly card autopay</span></li>
               <li class="event"><span class="event-name">ICF payroll<span class="event-date">Jan 28 · expected</span></span><span class="amount income">+$7,904.84</span><span class="tag tag-estimate">Expected cadence</span></li>
             </ul>
-            <p class="week-total">Projected balance after listed events<strong>~$14,100–$16,700</strong></p>
+            <p class="week-total">Projected checking after listed checking events<strong>~$14,100–$16,700</strong></p>
           </div>
         </article>
       </div>
@@ -214,9 +216,9 @@
         <li>Starting balance: latest USAA checking available-balance snapshot, as of Dec 27, 2026.</li>
         <li>Transactions and recurring patterns: consolidated ledger through Dec 26, 2026 and the recurring-payment notes.</li>
         <li>USAA Visa statement balance and due date: account-page capture dated Dec 27, 2026. Full statement payment is modeled from the user's stated monthly-payoff plan.</li>
-        <li>Discover sources: an empty Aug 31 export, an empty Nov 17 export, a 55-row Dec 5 export, and the Dec 27 webpage capture. The CSV/page overlap is retained and deduplicated in the ledger.</li>
+        <li>Discover sources: empty Aug 31 and Nov 17 exports, a 55-row Dec 5 export, a 233-row Dec 27 export, and the Dec 27 webpage capture. Overlap is retained in raw files and deduplicated in the ledger.</li>
         <li>Payroll dates are projected every 14 days from the Dec 17 deposit. Repeating bill dates are shown as observed windows.</li>
-        <li>Amazon Web Services, Uber One, and OpenAI are shown as automatic USAA Visa charges; they are not subtracted from checking here. The Jan 12 OpenAI charge is after the Dec 18 statement close and is not part of the Jan 13 statement payment.</li>
+        <li>Amazon Web Services, Uber One, OpenAI, USAA Insurance, and Xbox are shown as recurring USAA Visa charges; they are not subtracted from checking here. The Jan 12 OpenAI charge is after the Dec 18 statement close and is not part of the Jan 13 statement payment.</li>
         <li>Discover payment range is based on the five August–December checking payments. Spending, irregular payments, and any other unlisted activity are not forecast.</li>
       </ul>
     </section>
