@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>January 2027 Cash-Flow Look-Ahead</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%B8%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-primary: #005ea2;
+      --color-primary-dark: #1a4480;
+      --color-primary-darker: #162e51;
+      --color-primary-lighter: #d9e8f6;
+      --color-accent-cool: #00bde3;
+      --color-accent-cool-light: #97d4ea;
+      --color-base-darkest: #1b1b1b;
+      --color-base-darker: #3d4551;
+      --color-base-dark: #565c65;
+      --color-base: #71767a;
+      --color-base-lighter: #dfe1e2;
+      --color-base-lightest: #f0f0f0;
+      --color-white: #ffffff;
+      --color-success: #087443;
+      --color-success-light: #e7f4eb;
+      --color-error: #b42318;
+      --color-error-light: #fcebea;
+      --color-warning: #8a5a00;
+      --color-warning-light: #fff4d6;
+      --font-sans: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-size-xs: 0.875rem;
+      --font-size-sm: 1rem;
+      --font-size-md: 1.125rem;
+      --font-size-lg: 1.375rem;
+      --font-size-xl: 2rem;
+      --font-size-2xl: 2.5rem;
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.5rem;
+      --space-6: 2rem;
+      --max-width: 64rem;
+      --radius: 0.375rem;
+      --shadow: 0 0.125rem 0.75rem rgb(27 27 27 / 8%);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--color-base-darkest);
+      background: var(--color-base-lightest);
+      font: var(--font-size-md)/1.55 var(--font-sans);
+    }
+    .site-header {
+      padding: var(--space-5) var(--space-4);
+      color: var(--color-white);
+      background: var(--color-primary-darker);
+      border-bottom: 0.25rem solid var(--color-accent-cool);
+    }
+    .container { width: min(100% - 2rem, var(--max-width)); margin-inline: auto; }
+    .eyebrow { margin: 0 0 var(--space-1); color: var(--color-accent-cool-light); font-size: var(--font-size-xs); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(var(--font-size-xl), 5vw, var(--font-size-2xl)); line-height: 1.15; }
+    .header-note { margin: var(--space-2) 0 0; color: var(--color-white); font-size: var(--font-size-sm); }
+    main { padding-block: var(--space-5) var(--space-6); }
+    .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--space-3); margin-bottom: var(--space-4); }
+    .card, .week-card, .notice, .source-panel { border: 0.06rem solid var(--color-base-lighter); border-radius: var(--radius); background: var(--color-white); box-shadow: var(--shadow); }
+    .card { padding: var(--space-4); }
+    .label { margin: 0 0 var(--space-1); color: var(--color-base-dark); font-size: var(--font-size-xs); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+    .metric { margin: 0; font-size: var(--font-size-xl); font-weight: 700; line-height: 1.2; }
+    .detail { margin: var(--space-2) 0 0; color: var(--color-base-darker); font-size: var(--font-size-xs); }
+    .notice { margin-bottom: var(--space-5); padding: var(--space-3) var(--space-4); border-left: 0.25rem solid var(--color-warning); background: var(--color-warning-light); }
+    .notice p { margin: 0; font-size: var(--font-size-sm); }
+    .section-heading { margin: 0 0 var(--space-3); font-size: var(--font-size-lg); }
+    .weeks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-3); align-items: start; }
+    .week-card { overflow: hidden; }
+    .week-head { padding: var(--space-3) var(--space-4); color: var(--color-white); background: var(--color-primary-darker); }
+    .week-head h3 { margin: 0; font-size: var(--font-size-md); }
+    .week-head p { margin: var(--space-1) 0 0; color: var(--color-accent-cool-light); font-size: var(--font-size-xs); }
+    .week-body { padding: var(--space-3) var(--space-4); }
+    .event-list { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+    .event { display: grid; grid-template-columns: 1fr auto; gap: var(--space-1) var(--space-3); align-items: baseline; padding-bottom: var(--space-2); border-bottom: 0.06rem solid var(--color-base-lighter); }
+    .event:last-child { padding-bottom: 0; border-bottom: 0; }
+    .event-name { font-size: var(--font-size-sm); font-weight: 600; }
+    .event-date { display: block; color: var(--color-base-dark); font-size: var(--font-size-xs); font-weight: 400; }
+    .amount { white-space: nowrap; font-size: var(--font-size-sm); font-weight: 700; }
+    .income { color: var(--color-success); }
+    .outflow { color: var(--color-error); }
+    .tag { grid-column: 1 / -1; width: fit-content; padding: 0.125rem var(--space-2); border-radius: 999px; color: var(--color-base-darker); background: var(--color-base-lightest); font-size: var(--font-size-xs); }
+    .tag-known { color: var(--color-primary-dark); background: var(--color-primary-lighter); }
+    .tag-estimate { color: var(--color-warning); background: var(--color-warning-light); }
+    .week-total { margin: var(--space-4) 0 0; padding-top: var(--space-3); border-top: 0.125rem solid var(--color-base-lighter); font-size: var(--font-size-sm); }
+    .week-total strong { display: block; margin-top: var(--space-1); font-size: var(--font-size-md); }
+    .source-panel { margin-top: var(--space-5); padding: var(--space-4); }
+    .source-panel h2 { margin: 0 0 var(--space-2); font-size: var(--font-size-md); }
+    .source-panel p, .source-panel li { color: var(--color-base-darker); font-size: var(--font-size-xs); }
+    .source-panel p { margin: 0 0 var(--space-2); }
+    .source-panel ul { margin: 0; padding-left: var(--space-5); }
+    .footer { padding: var(--space-4) 0; color: var(--color-base-dark); font-size: var(--font-size-xs); }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+    @media print {
+      body { background: var(--color-white); }
+      .site-header { print-color-adjust: exact; }
+      .card, .week-card, .notice, .source-panel { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">USAA checking · monthly cash flow</p>
+      <h1>January 2027 look-ahead</h1>
+      <p class="header-note">Starting available balance: $12,367.61 · December 27, 2026</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="summary-grid" aria-label="Forecast summary">
+      <article class="card">
+        <p class="label">Lowest point before Discover</p>
+        <p class="metric">~$10,600</p>
+        <p class="detail">Around Jan 13, before the Jan 14 paycheck; posting dates can shift the low point.</p>
+      </article>
+      <article class="card">
+        <p class="label">After estimated Discover payment</p>
+        <p class="metric">~$6,200–$8,800</p>
+        <p class="detail">Jan 22–24 scenario using recent payment history.</p>
+      </article>
+      <article class="card">
+        <p class="label">Next expected paycheck</p>
+        <p class="metric">~+$7,900</p>
+        <p class="detail">Dec 31, based on the 14-day payroll cadence.</p>
+      </article>
+    </section>
+
+    <aside class="notice" aria-label="Forecast uncertainty">
+      <p><strong>Discover amount is not available in the current account page.</strong> The Jan 22–24 range uses the five observed August–December checking payments ($8,828.41–$11,367.34). It is a scenario, not a known bill amount. The USAA Visa row uses the $3,098.84 statement balance due Jan 13 and assumes the statement is paid in full.</p>
+    </aside>
+
+    <section aria-labelledby="calendar-heading">
+      <h2 class="section-heading" id="calendar-heading">Expected checking activity</h2>
+      <div class="weeks">
+        <article class="week-card">
+          <header class="week-head"><h3>Dec 27 – Jan 3</h3><p>Opening balance and first bills</p></header>
+          <div class="week-body">
+            <ul class="event-list">
+              <li class="event"><span class="event-name">Available balance<span class="event-date">Dec 27 · current snapshot</span></span><span class="amount">$12,367.61</span><span class="tag tag-known">Current balance</span></li>
+              <li class="event"><span class="event-name">ICF payroll<span class="event-date">Dec 31 · expected</span></span><span class="amount income">+$7,904.84</span><span class="tag tag-estimate">Expected cadence</span></li>
+              <li class="event"><span class="event-name">Bank of America mortgage<span class="event-date">Jan 2 · usual posting date</span></span><span class="amount outflow">−$6,031.78</span><span class="tag tag-estimate">Recurring amount</span></li>
+            </ul>
+            <p class="week-total">Projected balance after listed events<strong>~$14,200</strong></p>
+          </div>
+        </article>
+
+        <article class="week-card">
+          <header class="week-head"><h3>Jan 4 – 10</h3><p>No high-confidence bill date</p></header>
+          <div class="week-body">
+            <ul class="event-list">
+              <li class="event"><span class="event-name">No identified scheduled checking event<span class="event-date">Variable Enbridge timing may begin Jan 9</span></span><span class="amount">—</span><span class="tag">Balance carries forward</span></li>
+            </ul>
+            <p class="week-total">Projected balance before the next bill window<strong>~$14,200</strong></p>
+          </div>
+        </article>
+
+        <article class="week-card">
+          <header class="week-head"><h3>Jan 11 – 17</h3><p>Statement payment and payday</p></header>
+          <div class="week-body">
+            <ul class="event-list">
+              <li class="event"><span class="event-name">Enbridge<span class="event-date">Jan 9–15 window · latest amount</span></span><span class="amount outflow">−$59.99</span><span class="tag tag-estimate">Variable</span></li>
+              <li class="event"><span class="event-name">Honda Financial<span class="event-date">Jan 11–14 window</span></span><span class="amount outflow">−$470.36</span><span class="tag tag-estimate">Recurring amount</span></li>
+              <li class="event"><span class="event-name">USAA Visa statement balance<span class="event-date">Jan 13 · due date</span></span><span class="amount outflow">−$3,098.84</span><span class="tag tag-known">Current statement</span></li>
+              <li class="event"><span class="event-name">ICF payroll<span class="event-date">Jan 14 · expected</span></span><span class="amount income">+$7,904.84</span><span class="tag tag-estimate">Expected cadence</span></li>
+              <li class="event"><span class="event-name">AT&amp;T<span class="event-date">Jan 16–17 window</span></span><span class="amount outflow">−$246.76</span><span class="tag tag-estimate">Recent amount</span></li>
+            </ul>
+            <p class="week-total">Projected balance after listed events<strong>~$18,300</strong></p>
+          </div>
+        </article>
+
+        <article class="week-card">
+          <header class="week-head"><h3>Jan 18 – 24</h3><p>Second Honda payment and Discover</p></header>
+          <div class="week-body">
+            <ul class="event-list">
+              <li class="event"><span class="event-name">USAA Life<span class="event-date">Jan 17–19 window</span></span><span class="amount outflow">−$111.03</span><span class="tag tag-estimate">Recurring amount</span></li>
+              <li class="event"><span class="event-name">Honda Financial<span class="event-date">Jan 20–22 window</span></span><span class="amount outflow">−$569.06</span><span class="tag tag-estimate">Recurring amount</span></li>
+              <li class="event"><span class="event-name">Discover card payment<span class="event-date">Jan 22–24 · amount unavailable</span></span><span class="amount outflow">−$8,828 to $11,367</span><span class="tag tag-estimate">Historical range scenario</span></li>
+            </ul>
+            <p class="week-total">Balance after Discover scenario<strong>~$6,200–$8,800</strong></p>
+          </div>
+        </article>
+
+        <article class="week-card">
+          <header class="week-head"><h3>Jan 25 – 31</h3><p>Next payroll after Discover</p></header>
+          <div class="week-body">
+            <ul class="event-list">
+              <li class="event"><span class="event-name">ICF payroll<span class="event-date">Jan 28 · expected</span></span><span class="amount income">+$7,904.84</span><span class="tag tag-estimate">Expected cadence</span></li>
+            </ul>
+            <p class="week-total">Projected balance after listed events<strong>~$14,100–$16,700</strong></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="source-panel" aria-labelledby="assumptions-heading">
+      <h2 id="assumptions-heading">Sources and assumptions</h2>
+      <ul>
+        <li>Starting balance: latest USAA checking available-balance snapshot, as of Dec 27, 2026.</li>
+        <li>Transactions and recurring patterns: consolidated ledger through Dec 26, 2026 and the recurring-payment notes.</li>
+        <li>USAA Visa statement balance and due date: account-page capture dated Dec 27, 2026. Full statement payment is modeled from the user's stated monthly-payoff plan.</li>
+        <li>Payroll dates are projected every 14 days from the Dec 17 deposit. Repeating bill dates are shown as observed windows.</li>
+        <li>Discover payment range is based on the five August–December checking payments. Spending, irregular payments, and any other unlisted activity are not forecast.</li>
+      </ul>
+    </section>
+    <footer class="footer">A planning view of identified cash flows. Actual posting dates and amounts can differ.</footer>
+  </main>
+</body>
+</html>
