@@ -17,6 +17,8 @@ def transfer_target(transaction: Transaction) -> str:
         target = "Apple Cash"
     elif transaction.account == "Capital One savings" and "usaa" in text:
         target = "USAA checking"
+    elif transaction.account == "USAA checking" and "capital one" in text and "credit card payment" in text:
+        target = "Discover card via Capital One"
     elif transaction.account == "USAA checking" and "capital one" in text and "transfer" in text:
         target = "Capital One savings"
     elif transaction.account == "USAA checking" and (

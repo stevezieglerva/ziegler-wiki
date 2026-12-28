@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 
 from .financial_models import AccountBalance
-from .financial_parsing import parse_amount
+from .financial_parsing import parse_amount, parse_date
 
 MONEY = re.compile(r"(?<![\w])(?P<value>\$[\d,]+\.\d{2})")
 PAGE_DATE = re.compile(r"(?<!\d)(20\d{2}-\d{2}-\d{2})(?!\d)")
@@ -16,6 +16,19 @@ def _as_of_date(source: str) -> str:
     if not match:
         raise ValueError(f"Missing dated filename for account balance: {source}")
     return match.group(1)
+
+
+def _investment_as_of_date(lines: list[str], source: str) -> str:
+    page = "\n".join(lines)
+    numeric = re.search(r"\bas of (\d{1,2}/\d{1,2}/\d{4})", page, re.IGNORECASE)
+    if numeric:
+        return parse_date(numeric.group(1))
+    market_close = re.search(
+        r"\bMarket Closed ([A-Z][a-z]{2} \d{1,2}, 20\d{2})", page
+    )
+    if market_close:
+        return parse_date(market_close.group(1))
+    return _as_of_date(source)
 
 
 def _amount(line: str, source: str) -> Decimal | None:
@@ -76,6 +89,19 @@ def _savings_balance(account: str, source: str, lines: list[str]) -> AccountBala
     return _snapshot(account, source, "available_balance", balance)
 
 
+def _investment_balance(
+    account: str, source: str, lines: list[str], label: str
+) -> AccountBalance | None:
+    index = next((i for i, line in enumerate(lines) if label.casefold() in line.casefold()), None)
+    if index is None:
+        return None
+    balance = _find_amount(lines, index + 1, source)
+    return AccountBalance(
+        account, _investment_as_of_date(lines, source), "investment_balance",
+        balance, source_file=source,
+    )
+
+
 def normalize_balance_file(path: Path, account: str, source: str) -> AccountBalance | None:
     """Extract one balance snapshot from a supported account-page paste."""
     lines = path.read_text(encoding="utf-8").splitlines()
@@ -85,4 +111,11 @@ def normalize_balance_file(path: Path, account: str, source: str) -> AccountBala
         return _visa_balance(account, source, lines)
     if account == "Capital One savings":
         return _savings_balance(account, source, lines)
+    investment_labels = {
+        "E*TRADE": "Total Assets",
+        "T. Rowe Price": "General Services Member",
+        "Vanguard": "Ending balance",
+    }
+    if account in investment_labels:
+        return _investment_balance(account, source, lines, investment_labels[account])
     return None
