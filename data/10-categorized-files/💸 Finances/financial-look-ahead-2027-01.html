@@ -64,7 +64,7 @@
     .container { width: min(100% - 2rem, var(--max-width)); margin-inline: auto; }
     .eyebrow { margin: 0 0 var(--space-1); color: var(--color-accent-cool-light); font-size: var(--font-size-xs); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
     h1 { margin: 0; font-size: clamp(var(--font-size-xl), 5vw, var(--font-size-2xl)); line-height: 1.15; }
-    .header-note { margin: var(--space-2) 0 0; color: var(--color-white); font-size: var(--font-size-sm); }
+    .header-note { margin: var(--space-2) 0 0; color: var(--color-base-lighter); font-size: var(--font-size-sm); }
     main { padding-block: var(--space-5) var(--space-6); }
     .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--space-3); margin-bottom: var(--space-4); }
     .card, .week-card, .notice, .source-panel { border: 0.06rem solid var(--color-base-lighter); border-radius: var(--radius); background: var(--color-white); box-shadow: var(--shadow); }
@@ -89,6 +89,8 @@
     .amount { white-space: nowrap; font-size: var(--font-size-sm); font-weight: 700; }
     .income { color: var(--color-success); }
     .outflow { color: var(--color-error); }
+    .neutral { color: var(--color-base-dark); }
+    .card-charge { color: var(--color-primary-dark); }
     .tag { grid-column: 1 / -1; width: fit-content; padding: 0.125rem var(--space-2); border-radius: 999px; color: var(--color-base-darker); background: var(--color-base-lightest); font-size: var(--font-size-xs); }
     .tag-known { color: var(--color-primary-dark); background: var(--color-primary-lighter); }
     .tag-estimate { color: var(--color-warning); background: var(--color-warning-light); }
@@ -137,17 +139,18 @@
     </section>
 
     <aside class="notice" aria-label="Forecast uncertainty">
-      <p><strong>Discover amount is not available in the current account page.</strong> The Jan 22–24 range uses the five observed August–December checking payments ($8,828.41–$11,367.34). It is a scenario, not a known bill amount. The USAA Visa row uses the $3,098.84 statement balance due Jan 13 and assumes the statement is paid in full.</p>
+      <p><strong>Discover amount is not available in the current account page.</strong> The Jan 22–24 range uses the five observed August–December checking payments ($8,828.41–$11,367.34). It is a scenario, not a known bill amount. Discover exports cover Nov 6–Dec 26, but that history does not confirm a dependable early-month autopay by merchant. The USAA Visa row uses the $3,098.84 statement balance due Jan 13 and assumes the statement is paid in full.</p>
     </aside>
 
     <section aria-labelledby="calendar-heading">
       <h2 class="section-heading" id="calendar-heading">Expected checking activity</h2>
       <div class="weeks">
         <article class="week-card">
-          <header class="week-head"><h3>Dec 27 – Jan 3</h3><p>Opening balance and first bills</p></header>
+          <header class="week-head"><h3>Dec 27 – Jan 3</h3><p>Opening balance, card autopay, and mortgage</p></header>
           <div class="week-body">
             <ul class="event-list">
-              <li class="event"><span class="event-name">Available balance<span class="event-date">Dec 27 · current snapshot</span></span><span class="amount">$12,367.61</span><span class="tag tag-known">Current balance</span></li>
+              <li class="event"><span class="event-name">Available balance<span class="event-date">Dec 27 · current snapshot</span></span><span class="amount neutral">$12,367.61</span><span class="tag tag-known">Opening balance</span></li>
+              <li class="event"><span class="event-name">Amazon Web Services<span class="event-date">Jan 1–2 · charged to USAA Visa</span></span><span class="amount card-charge">~$72–$138</span><span class="tag tag-estimate">Card autopay · not a checking debit</span></li>
               <li class="event"><span class="event-name">ICF payroll<span class="event-date">Dec 31 · expected</span></span><span class="amount income">+$7,904.84</span><span class="tag tag-estimate">Expected cadence</span></li>
               <li class="event"><span class="event-name">Bank of America mortgage<span class="event-date">Jan 2 · usual posting date</span></span><span class="amount outflow">−$6,031.78</span><span class="tag tag-estimate">Recurring amount</span></li>
             </ul>
@@ -156,10 +159,11 @@
         </article>
 
         <article class="week-card">
-          <header class="week-head"><h3>Jan 4 – 10</h3><p>No high-confidence bill date</p></header>
+          <header class="week-head"><h3>Jan 4 – 10</h3><p>Automatic card charge</p></header>
           <div class="week-body">
             <ul class="event-list">
-              <li class="event"><span class="event-name">No identified scheduled checking event<span class="event-date">Variable Enbridge timing may begin Jan 9</span></span><span class="amount">—</span><span class="tag">Balance carries forward</span></li>
+              <li class="event"><span class="event-name">Uber One<span class="event-date">Jan 6 · charged to USAA Visa</span></span><span class="amount card-charge">$9.99</span><span class="tag tag-estimate">Monthly card autopay</span></li>
+              <li class="event"><span class="event-name">Enbridge timing window begins<span class="event-date">Expected Jan 9–15 · direct from checking</span></span><span class="amount">—</span><span class="tag">Amount shown next week</span></li>
             </ul>
             <p class="week-total">Projected balance before the next bill window<strong>~$14,200</strong></p>
           </div>
@@ -171,6 +175,7 @@
             <ul class="event-list">
               <li class="event"><span class="event-name">Enbridge<span class="event-date">Jan 9–15 window · latest amount</span></span><span class="amount outflow">−$59.99</span><span class="tag tag-estimate">Variable</span></li>
               <li class="event"><span class="event-name">Honda Financial<span class="event-date">Jan 11–14 window</span></span><span class="amount outflow">−$470.36</span><span class="tag tag-estimate">Recurring amount</span></li>
+              <li class="event"><span class="event-name">OpenAI<span class="event-date">Jan 12 · charged to USAA Visa</span></span><span class="amount card-charge">$20.00</span><span class="tag tag-estimate">Monthly card autopay</span></li>
               <li class="event"><span class="event-name">USAA Visa statement balance<span class="event-date">Jan 13 · due date</span></span><span class="amount outflow">−$3,098.84</span><span class="tag tag-known">Current statement</span></li>
               <li class="event"><span class="event-name">ICF payroll<span class="event-date">Jan 14 · expected</span></span><span class="amount income">+$7,904.84</span><span class="tag tag-estimate">Expected cadence</span></li>
               <li class="event"><span class="event-name">AT&amp;T<span class="event-date">Jan 16–17 window</span></span><span class="amount outflow">−$246.76</span><span class="tag tag-estimate">Recent amount</span></li>
@@ -209,7 +214,9 @@
         <li>Starting balance: latest USAA checking available-balance snapshot, as of Dec 27, 2026.</li>
         <li>Transactions and recurring patterns: consolidated ledger through Dec 26, 2026 and the recurring-payment notes.</li>
         <li>USAA Visa statement balance and due date: account-page capture dated Dec 27, 2026. Full statement payment is modeled from the user's stated monthly-payoff plan.</li>
+        <li>Discover sources: an empty Aug 31 export, an empty Nov 17 export, a 55-row Dec 5 export, and the Dec 27 webpage capture. The CSV/page overlap is retained and deduplicated in the ledger.</li>
         <li>Payroll dates are projected every 14 days from the Dec 17 deposit. Repeating bill dates are shown as observed windows.</li>
+        <li>Amazon Web Services, Uber One, and OpenAI are shown as automatic USAA Visa charges; they are not subtracted from checking here. The Jan 12 OpenAI charge is after the Dec 18 statement close and is not part of the Jan 13 statement payment.</li>
         <li>Discover payment range is based on the five August–December checking payments. Spending, irregular payments, and any other unlisted activity are not forecast.</li>
       </ul>
     </section>

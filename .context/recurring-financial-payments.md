@@ -28,6 +28,7 @@ This analysis uses the deduplicated consolidated ledger. Matching card/checking 
 
 - **USAA Visa payment:** Matching Visa credits and USAA checking debits appeared monthly August–December. Checking debits were $1,616.73 (Aug 14), $1,530.55 (Sep 14), $5,216.04 (Oct 14), $2,300.98 (Nov 16), and $1,486.34 (Dec 14). The two account entries represent one transfer and should not be counted twice.
 - **Discover/Capital One card payment:** USAA checking payments appeared monthly around the 22nd–24th: $9,813.00 (Aug 24), $10,934.81 (Sep 22), $8,828.41 (Oct 22), $10,003.67 (Nov 23), and $11,367.34 (Dec 22). These are transfers to the Discover card, not Capital One savings.
+- **Discover card autopays:** The saved card sources cover 2026-11-06 through 2026-12-26, including overlapping CSV and webpage exports. That window does not establish a dependable monthly early-month autopay by merchant; use a current scheduled-payments page or more history before forecasting specific Discover autopays.
 - **Target Credit Card:** Payments continued through 2026-12-24 ($744.64); timing and amounts were irregular. This is recurring card activity, but not a reliably scheduled fixed payment.
 
 ## Recurring credits and bank-generated entries
