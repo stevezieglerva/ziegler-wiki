@@ -19,6 +19,9 @@ ACCOUNT_NAMES = {
     "discover-card-capital-one": "Discover card via Capital One",
     "capital-one-savings": "Capital One savings",
     "wells-fargo-old-checking": "Wells Fargo old checking",
+    "investment_etrade": "E*TRADE",
+    "investment_troweprice": "T. Rowe Price",
+    "investment_vanguard": "Vanguard",
 }
 
 
