@@ -1,9 +1,13 @@
 """Stable identity helpers for normalized transactions."""
 
+from __future__ import annotations
+
 import hashlib
 import re
+from typing import TYPE_CHECKING
 
-from .financial_models import Transaction
+if TYPE_CHECKING:
+    from .financial_models import Transaction
 
 
 def normalize_merchant(value: str) -> str:
@@ -16,6 +20,15 @@ def normalize_merchant(value: str) -> str:
 def merchant_key(merchant: str) -> str:
     """Make a case and punctuation insensitive merchant key."""
     return re.sub(r"[^a-z0-9]+", "", merchant.casefold())
+
+
+def normalize_payee_abbr(payee: str) -> str:
+    """Remove digits and symbols, then keep the first word within ten characters."""
+    letters_and_spaces = "".join(
+        character for character in (payee or "") if character.isalpha() or character.isspace()
+    )
+    prefix = " ".join(letters_and_spaces.split())[:10].strip()
+    return prefix.split(" ", 1)[0].upper() if prefix else ""
 
 
 def identity_key(transaction: Transaction) -> str:

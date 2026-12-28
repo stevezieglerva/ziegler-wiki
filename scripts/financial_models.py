@@ -4,12 +4,15 @@ from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import Any
 
+from .financial_identity import normalize_payee_abbr
+
 CSV_COLUMNS = (
     "transaction_id",
     "account",
     "transaction_date",
     "posted_date",
     "merchant",
+    "payee_abbr",
     "description",
     "original_description",
     "signed_amount",
@@ -71,6 +74,7 @@ class Transaction:
     def as_csv_row(self) -> dict[str, str]:
         """Render stable, user-facing CSV values."""
         row = {name: str(getattr(self, name, "")) for name in CSV_COLUMNS}
+        row["payee_abbr"] = normalize_payee_abbr(self.merchant)
         row["signed_amount"] = f"{self.signed_amount:.2f}"
         row["classification_confidence"] = (
             "" if self.classification_confidence is None else f"{self.classification_confidence:.4f}"
